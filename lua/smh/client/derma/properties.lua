@@ -410,7 +410,9 @@ function PANEL:BuildTimelineinfo()
             end
         end
         self.TimelinesUI[i].Contents.Checker = {}
-        for mod, name in pairs(ModifierList) do
+        for id, mod in ipairs(ModifierNames) do
+            local name = ModifierList[mod]
+            if not name then continue end
             self.TimelinesUI[i].Contents.Checker[mod] = vgui.Create("DCheckBoxLabel", self.TimelinesUI[i].Contents)
             self.TimelinesUI[i].Contents.Checker[mod]:SetText(name)
             self.TimelinesUI[i].Contents.Checker[mod]:SetDark(true)
