@@ -521,10 +521,10 @@ function MGR.RequestNode(player)
     local bone = entity:LookupBone(boneName)
     local physBone = bone and SMH.BoneToPhysBone(entity, bone)
     local physBoneParent = bone and SMH.GetPhysBoneParentFromBone(entity, bone)
-    local isPhysBone = bone and physBone >= 0
+    local isPhysBone = physBone and physBone >= 0
     
     local pos, ang = vector_origin, angle_zero
-    if isPhysBone and physBone then
+    if isPhysBone then
         local physObj = entity:GetPhysicsObjectNum(physBone)
         pos, ang = physObj:GetPos(), physObj:GetAngles()
     elseif bone and DefaultPoseTrees[entity:GetModel()] then
@@ -615,7 +615,7 @@ function MGR.RequestNodes(player, settings)
     local bone = entity:LookupBone(boneName) or 0
     local physBone = bone and SMH.BoneToPhysBone(entity, bone)
     local physBoneParent = bone and SMH.GetPhysBoneParentFromBone(entity, bone)
-    local isPhysBone = bone and physBone >= 0
+    local isPhysBone = physBone and physBone >= 0
 
     for _, keyframe in ipairs(keyframes) do
         local pos, ang
