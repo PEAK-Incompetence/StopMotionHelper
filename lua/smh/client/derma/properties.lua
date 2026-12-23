@@ -425,7 +425,9 @@ function PANEL:BuildTimelineinfo()
         end
 
         for _, mod in ipairs(PropertyTable.TimelineMods[i]) do
-            self.TimelinesUI[i].Contents.Checker[mod]:SetChecked(true)
+            if self.TimelinesUI[i].Contents.Checker[mod] then
+                self.TimelinesUI[i].Contents.Checker[mod]:SetChecked(true)
+            end
         end
 
         self.TimelinesUI[i]:SetContents(self.TimelinesUI[i].Contents)
