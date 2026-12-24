@@ -1381,7 +1381,10 @@ local function Setup()
             -- Don't autosave if we're disabled (i.e. this is set to 0)
             if interval:GetFloat() == 0 then return end
 
-            local nick = LocalPlayer():Nick():gsub(" ", "")
+            -- 12/24/2026: This doesn't work for player's with special characters in their name
+            -- so use the 64-character Steam ID
+            -- local nick = LocalPlayer():Nick():gsub(" ", "")
+            local nick = LocalPlayer():SteamID64()
             local root = "smh/"
             local prefix = ("auto_save_%s"):format(nick)
             local suffix = "_00"
