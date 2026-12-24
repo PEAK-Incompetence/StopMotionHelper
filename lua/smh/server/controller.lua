@@ -1045,8 +1045,10 @@ hook.Add("ShutDown", "SMHExitSave", function()
         -- Save to the root smh/ folder
         SMH.Saves.SetPath("", player)
 
+        -- 12/24/2026: Use STEAMID64 instead of nickname. See client/controller.lua note in autosave section
         -- Remove spaces from player name
-        local playerName = string.gsub(player:Nick(), " ", "")
+        -- local playerName = string.gsub(player:Nick(), " ", "")
+        local playerName = player:SteamID64()
         local saveName = ("EXIT_SAVE_%s_%d"):format(playerName, steamIds[player] or player:AccountID())
         SMH.Saves.Save(saveName, serializedKeyframes, player)
     end
