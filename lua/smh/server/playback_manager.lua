@@ -57,6 +57,17 @@ local function checkFlexTemplateBake(player, entity, mod, settings)
     return mod.Flexes and tobool(player:GetInfo("smh_enableflextempbake"))
 end
 
+--- Skip loading any bone template modifier keyframes when enabled, so the animator can use the 
+--- existing bones to bake their keyframes to the bone template modifiers 
+--- (record manually or automatically with the physics recorder)
+--- @param entity Entity
+--- @param mod ModifierClass
+--- @param settings Settings
+--- @return boolean
+local function checkBoneTemplateBake(player, entity, mod, settings)
+    return mod.BoneEnds and tobool(player:GetInfo("smh_enablebonetempbake"))
+end
+
 
 --- Skip loading Physical Bone keyframes when enabled, so the animator can use other 
 --- body modifiers to bake their keyframes to the physics bone modifier 
@@ -280,6 +291,7 @@ local function PlaybackSmooth(player, playback, settings)
             if checkBodyBake(player, entity, mod, settings) then continue end
             if checkFlexBake(player, entity, name, settings) then continue end
             if checkFlexTemplateBake(player, entity, mod, settings) then continue end
+            if checkBoneTemplateBake(player, entity, mod, settings) then continue end
             
             local cached, prevKeyframe, nextKeyframe, invDelta = lookupPlaybackCache(player, entity, name)
             if 
@@ -358,6 +370,7 @@ function MGR.SelectFrame(player, newFrame, settings)
             if checkBodyBake(player, entity, mod, settings) then continue end
             if checkFlexBake(player, entity, name, settings) then continue end
             if checkFlexTemplateBake(player, entity, mod, settings) then continue end
+            if checkBoneTemplateBake(player, entity, mod, settings) then continue end
 
             local cached, prevKeyframe, nextKeyframe, invDelta = lookupPlaybackCache(player, entity, name)
             if 
@@ -428,6 +441,7 @@ function MGR.SetFrame(player, newFrame, settings)
             if checkBodyBake(player, entity, mod, settings) then continue end
             if checkFlexBake(player, entity, name, settings) then continue end
             if checkFlexTemplateBake(player, entity, mod, settings) then continue end
+            if checkBoneTemplateBake(player, entity, mod, settings) then continue end
 
             local cached, prevKeyframe, nextKeyframe, invDelta = lookupPlaybackCache(player, entity, name)
             if 
@@ -491,6 +505,7 @@ function MGR.SetFrameIgnore(player, newFrame, settings, ignored)
             if checkBodyBake(player, entity, mod, settings) then continue end
             if checkFlexBake(player, entity, name, settings) then continue end
             if checkFlexTemplateBake(player, entity, mod, settings) then continue end
+            if checkBoneTemplateBake(player, entity, mod, settings) then continue end
 
             local cached, prevKeyframe, nextKeyframe, invDelta = lookupPlaybackCache(player, entity, name)
             if 
