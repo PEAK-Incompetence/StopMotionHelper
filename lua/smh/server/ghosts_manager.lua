@@ -239,7 +239,8 @@ function MGR.UpdateState(player, frame, settings, timeline, settimeline)
         local ghostNext = check(settings, "GhostNextFrame", entity)
         local onionSkin = check(settings, "OnionSkin", entity)
 
-        for name, _ in pairs(filtermods) do -- gonna apply used modifiers
+        for _, name in ipairs(SMH.ModifierInfo.Names) do -- gonna apply used modifiers
+            if not filtermods[name] then continue end
             local prevKeyframe, nextKeyframe, lerpMultiplier = SMH.GetClosestKeyframes(keyframes, frame, true, name, 1)
             if not prevKeyframe and not nextKeyframe then
                 continue
@@ -287,8 +288,10 @@ function MGR.UpdateState(player, frame, settings, timeline, settimeline)
 
             if not (g.Entity == entity) then continue end
 
-            for name, mod in pairs(SMH.Modifiers) do
-                if filtermods[name] then continue end -- we used these modifiers already
+            for _, name in ipairs(SMH.ModifierInfo.Names) do
+                local mod = SMH.Modifiers[name]
+                -- Also don't want to filter flexes that are meant to override existing ghosts
+                if filtermods[name] and (not mod.BodyEnds and not mod.BoneEnds and not mod.Flexes) then continue end -- we used these modifiers already
                 local IsSet = false
                 for _, keyframe in pairs(keyframes) do
                     if keyframe.Frame == g.Frame and keyframe.Modifiers[name] then
