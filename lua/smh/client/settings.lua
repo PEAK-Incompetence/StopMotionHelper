@@ -119,7 +119,9 @@ local ConVars = {
     SmoothPlayback = CreateTypedConVar(ConVarType.Bool, "smh_smoothplayback", false),
     EnableWorld = CreateTypedConVar(ConVarType.Bool, "smh_enableworldkeyframes", false, nil, true),
     EnablePhysBake = CreateTypedConVar(ConVarType.Bool, "smh_enablephysbake", false, "When enabled, it will disable loading keyframes from the Physical Bone modifier, to enable baking the body modifiers", true),
-    EnableBodyBake = CreateTypedConVar(ConVarType.Bool, "smh_enablebodybake", false, "When enabled, it will disable loading keyframes from any body modifier, to enable baking physical bones", true)
+    EnableBodyBake = CreateTypedConVar(ConVarType.Bool, "smh_enablebodybake", false, "When enabled, it will disable loading keyframes from any body modifier, to enable baking physical bones", true),
+    EnableFlexBake = CreateTypedConVar(ConVarType.Bool, "smh_enableflexbake", false, "When enabled, it will disable loading keyframes from any flex modifier, to enable baking flex template modifiers", true),
+    EnableFlexTempBake = CreateTypedConVar(ConVarType.Bool, "smh_enableflextempbake", false, "When enabled, it will disable loading keyframes from any flex template modifier, to enable baking flexes", true),
 }
 
 local InitialSettings = {}
